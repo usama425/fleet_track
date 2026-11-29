@@ -1,0 +1,33 @@
+/* FleetTrack desk styles */
+.ft-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 6px 0 4px; }
+.ft-summary__item { border: 1px solid var(--border-color); border-radius: var(--border-radius-md); padding: 10px 12px; background: var(--card-bg); }
+.ft-summary__item .label { font-size: var(--text-xs); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.ft-summary__item .value { font-size: var(--text-lg); font-weight: 600; margin-top: 2px; }
+.ft-summary__item.red .value { color: var(--red-600); }
+.ft-summary__item.orange .value { color: var(--orange-600); }
+.ft-summary__item.green .value { color: var(--green-600); }
+.ft-issues { margin: 0; padding-left: 18px; }
+
+/* Fleet Map page */
+.fleet-map-layout { display: grid; grid-template-columns: 320px 1fr; gap: 12px; height: calc(100vh - 190px); min-height: 480px; }
+.fleet-map-sidebar { overflow-y: auto; border: 1px solid var(--border-color); border-radius: var(--border-radius-md); background: var(--card-bg); }
+.fleet-map-canvas { border-radius: var(--border-radius-md); border: 1px solid var(--border-color); overflow: hidden; position: relative; }
+.fleet-map-canvas .leaflet-container { width: 100%; height: 100%; }
+.fleet-map-counts { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; border-bottom: 1px solid var(--border-color); }
+.fleet-map-vehicle { padding: 10px 12px; border-bottom: 1px solid var(--border-color); cursor: pointer; }
+.fleet-map-vehicle:hover, .fleet-map-vehicle.active { background: var(--control-bg); }
+.fleet-map-vehicle .title { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+.fleet-map-vehicle .meta { font-size: var(--text-sm); color: var(--text-muted); margin-top: 2px; }
+.fleet-map-empty { padding: 30px 16px; text-align: center; color: var(--text-muted); }
+.fleet-map-fallback { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--text-muted); padding: 20px; text-align: center; }
+.ft-marker { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.ft-marker.green { background: #16a34a; }
+.ft-marker.blue { background: #2563eb; }
+.ft-marker.orange { background: #ea580c; }
+.ft-marker.red { background: #dc2626; }
+.ft-marker.gray { background: #6b7280; }
+@media (max-width: 900px) {
+	.fleet-map-layout { grid-template-columns: 1fr; height: auto; }
+	.fleet-map-canvas { height: 60vh; }
+	.fleet-map-sidebar { max-height: 40vh; }
+}

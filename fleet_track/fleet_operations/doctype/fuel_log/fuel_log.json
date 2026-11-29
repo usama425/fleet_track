@@ -1,0 +1,278 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-02 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "vehicle",
+  "driver",
+  "trip",
+  "column_break_1",
+  "fill_datetime",
+  "odometer",
+  "full_tank",
+  "section_break_2",
+  "fuel_type",
+  "quantity",
+  "column_break_3",
+  "price_per_unit",
+  "total_amount",
+  "column_break_4",
+  "payment_method",
+  "station",
+  "receipt",
+  "section_break_5",
+  "distance_since_last",
+  "fuel_since_last",
+  "column_break_6",
+  "efficiency",
+  "cost_per_distance",
+  "column_break_7",
+  "is_anomaly",
+  "anomaly_reason"
+ ],
+ "fields": [
+  {
+   "default": "FUEL-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "options": "FUEL-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "vehicle",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Vehicle",
+   "options": "Fleet Vehicle",
+   "reqd": 1
+  },
+  {
+   "fieldname": "driver",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Driver",
+   "options": "Fleet Driver"
+  },
+  {
+   "fieldname": "trip",
+   "fieldtype": "Link",
+   "label": "Trip",
+   "options": "Fleet Trip"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "now",
+   "fieldname": "fill_datetime",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Date and Time",
+   "reqd": 1
+  },
+  {
+   "fieldname": "odometer",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Odometer Reading",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "description": "Efficiency is measured between full-tank fills.",
+   "fieldname": "full_tank",
+   "fieldtype": "Check",
+   "label": "Filled to Full"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Fuel"
+  },
+  {
+   "fetch_from": "vehicle.fuel_type",
+   "fetch_if_empty": 1,
+   "fieldname": "fuel_type",
+   "fieldtype": "Select",
+   "label": "Fuel Type",
+   "options": "Diesel\nPetrol\nCNG\nLPG\nElectric\nHybrid"
+  },
+  {
+   "fieldname": "quantity",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Quantity",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "price_per_unit",
+   "fieldtype": "Currency",
+   "label": "Price per Unit",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Fuel Card",
+   "fieldname": "payment_method",
+   "fieldtype": "Select",
+   "label": "Paid By",
+   "options": "Fuel Card\nCash\nCompany Account\nDriver (Reimburse)"
+  },
+  {
+   "fieldname": "station",
+   "fieldtype": "Data",
+   "label": "Fuel Station"
+  },
+  {
+   "fieldname": "receipt",
+   "fieldtype": "Attach",
+   "label": "Receipt"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Efficiency"
+  },
+  {
+   "fieldname": "distance_since_last",
+   "fieldtype": "Float",
+   "label": "Distance Since Last Full Fill",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "fuel_since_last",
+   "fieldtype": "Float",
+   "label": "Fuel Since Last Full Fill",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "description": "Distance per fuel unit, full fill to full fill.",
+   "fieldname": "efficiency",
+   "fieldtype": "Float",
+   "label": "Efficiency",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cost_per_distance",
+   "fieldtype": "Currency",
+   "label": "Cost per Distance",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "is_anomaly",
+   "fieldtype": "Check",
+   "in_standard_filter": 1,
+   "label": "Flagged for Review",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "is_anomaly",
+   "fieldname": "anomaly_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fleet Operations",
+ "name": "Fuel Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fleet Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Dispatcher",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 0,
+   "role": "Driver",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "show_title_field_in_link": 0,
+ "sort_field": "fill_datetime",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "vehicle",
+ "track_changes": 1
+}

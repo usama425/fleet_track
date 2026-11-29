@@ -1,0 +1,453 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:license_plate",
+ "creation": "2026-11-02 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "license_plate",
+  "vehicle_name",
+  "vehicle_type",
+  "column_break_2",
+  "status",
+  "assigned_driver",
+  "driver_name",
+  "column_break_3",
+  "image",
+  "section_break_4",
+  "make",
+  "model",
+  "model_year",
+  "color",
+  "column_break_5",
+  "fuel_type",
+  "tank_capacity",
+  "target_efficiency",
+  "column_break_6",
+  "chassis_number",
+  "engine_number",
+  "payload_capacity",
+  "section_break_7",
+  "initial_odometer",
+  "column_break_8",
+  "current_odometer",
+  "odometer_updated_on",
+  "section_break_9",
+  "ownership",
+  "acquisition_date",
+  "column_break_10",
+  "acquisition_cost",
+  "depot",
+  "section_break_11",
+  "last_latitude",
+  "last_longitude",
+  "column_break_12",
+  "last_location_on",
+  "last_speed",
+  "section_break_13",
+  "total_trips",
+  "total_distance",
+  "column_break_14",
+  "total_fuel",
+  "avg_efficiency",
+  "column_break_15",
+  "total_fuel_cost",
+  "total_maintenance_cost",
+  "section_break_16",
+  "notes"
+ ],
+ "fields": [
+  {
+   "collapsible": 0,
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "bold": 1,
+   "description": "Used as the vehicle ID.",
+   "fieldname": "license_plate",
+   "fieldtype": "Data",
+   "label": "License Plate",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "description": "Optional nickname, e.g. Truck 07.",
+   "fieldname": "vehicle_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Vehicle Name"
+  },
+  {
+   "fieldname": "vehicle_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Vehicle Type",
+   "options": "Vehicle Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "default": "Available",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Available\nOn Trip\nIn Maintenance\nOut of Service\nRetired"
+  },
+  {
+   "fieldname": "assigned_driver",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Assigned Driver",
+   "options": "Fleet Driver"
+  },
+  {
+   "fetch_from": "assigned_driver.full_name",
+   "fieldname": "driver_name",
+   "fieldtype": "Data",
+   "label": "Driver Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "hidden": 1,
+   "label": "Image"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "make",
+   "fieldtype": "Data",
+   "label": "Make",
+   "reqd": 1
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "label": "Model",
+   "reqd": 1
+  },
+  {
+   "fieldname": "model_year",
+   "fieldtype": "Int",
+   "label": "Year"
+  },
+  {
+   "fieldname": "color",
+   "fieldtype": "Data",
+   "label": "Colour"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "vehicle_type.default_fuel_type",
+   "fetch_if_empty": 1,
+   "fieldname": "fuel_type",
+   "fieldtype": "Select",
+   "label": "Fuel Type",
+   "options": "Diesel\nPetrol\nCNG\nLPG\nElectric\nHybrid",
+   "reqd": 1
+  },
+  {
+   "description": "In the fuel unit set in Fleet Settings.",
+   "fieldname": "tank_capacity",
+   "fieldtype": "Float",
+   "label": "Tank Capacity"
+  },
+  {
+   "fetch_from": "vehicle_type.target_efficiency",
+   "fetch_if_empty": 1,
+   "fieldname": "target_efficiency",
+   "fieldtype": "Float",
+   "label": "Target Fuel Efficiency"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "chassis_number",
+   "fieldtype": "Data",
+   "label": "Chassis / VIN"
+  },
+  {
+   "fieldname": "engine_number",
+   "fieldtype": "Data",
+   "label": "Engine Number"
+  },
+  {
+   "fetch_from": "vehicle_type.payload_capacity",
+   "fetch_if_empty": 1,
+   "fieldname": "payload_capacity",
+   "fieldtype": "Float",
+   "label": "Payload Capacity (kg)"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Odometer"
+  },
+  {
+   "description": "Reading when the vehicle joined the fleet.",
+   "fieldname": "initial_odometer",
+   "fieldtype": "Float",
+   "label": "Initial Odometer"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "description": "Updated automatically from trips, fuel logs and service records.",
+   "fieldname": "current_odometer",
+   "fieldtype": "Float",
+   "label": "Current Odometer",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "odometer_updated_on",
+   "fieldtype": "Datetime",
+   "label": "Odometer Updated On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Acquisition"
+  },
+  {
+   "default": "Owned",
+   "fieldname": "ownership",
+   "fieldtype": "Select",
+   "label": "Ownership",
+   "options": "Owned\nLeased\nRented"
+  },
+  {
+   "fieldname": "acquisition_date",
+   "fieldtype": "Date",
+   "label": "Acquisition Date"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "acquisition_cost",
+   "fieldtype": "Currency",
+   "label": "Acquisition Cost"
+  },
+  {
+   "fieldname": "depot",
+   "fieldtype": "Data",
+   "label": "Home Depot"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break",
+   "label": "Last Known Location"
+  },
+  {
+   "fieldname": "last_latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "no_copy": 1,
+   "precision": "6",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "no_copy": 1,
+   "precision": "6",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_location_on",
+   "fieldtype": "Datetime",
+   "label": "Last Seen",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_speed",
+   "fieldtype": "Float",
+   "label": "Speed (km/h)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_13",
+   "fieldtype": "Section Break",
+   "label": "Lifetime Stats"
+  },
+  {
+   "fieldname": "total_trips",
+   "fieldtype": "Int",
+   "label": "Trips Completed",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_distance",
+   "fieldtype": "Float",
+   "label": "Trip Distance",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_fuel",
+   "fieldtype": "Float",
+   "label": "Fuel Used",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "avg_efficiency",
+   "fieldtype": "Float",
+   "label": "Average Efficiency",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_fuel_cost",
+   "fieldtype": "Currency",
+   "label": "Fuel Cost",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_maintenance_cost",
+   "fieldtype": "Currency",
+   "label": "Maintenance Cost",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_16",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text Editor",
+   "label": "Notes"
+  }
+ ],
+ "image_field": "image",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fleet Setup",
+ "name": "Fleet Vehicle",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fleet Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Dispatcher",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fleet Mechanic",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 0,
+   "role": "Driver",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "vehicle_name,make,model,vehicle_type",
+ "show_title_field_in_link": 0,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "vehicle_name",
+ "track_changes": 1
+}

@@ -1,0 +1,121 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:vehicle_type_name",
+ "creation": "2026-11-02 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "vehicle_type_name",
+  "default_fuel_type",
+  "column_break_1",
+  "target_efficiency",
+  "payload_capacity",
+  "section_break_2",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "vehicle_type_name",
+   "fieldtype": "Data",
+   "label": "Vehicle Type",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "default_fuel_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Default Fuel Type",
+   "options": "Diesel\nPetrol\nCNG\nLPG\nElectric\nHybrid"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Distance per fuel unit (for example km per litre).",
+   "fieldname": "target_efficiency",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Target Fuel Efficiency"
+  },
+  {
+   "fieldname": "payload_capacity",
+   "fieldtype": "Float",
+   "label": "Payload Capacity (kg)"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fleet Setup",
+ "name": "Vehicle Type",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fleet Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Dispatcher",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fleet Mechanic",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,27 @@
+{% extends "templates/base.html" %}
+
+{% block title %}{{ _("FleetTrack Driver") }}{% endblock %}
+
+{% block head_include %}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5cad">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="/assets/fleet_track/css/fleet_driver.css">
+{% endblock %}
+
+{%- block navbar -%}{%- endblock -%}
+{%- block footer -%}{%- endblock -%}
+
+{% block content %}
+<div id="fleet-driver-app" data-user="{{ frappe.session.user | e }}">
+	<div class="fd-boot">
+		<img src="/assets/fleet_track/images/fleettrack-logo.svg" alt="FleetTrack" width="56" height="56">
+		<p>{{ _("Loading your trips…") }}</p>
+		<noscript>{{ _("The driver app needs JavaScript enabled.") }}</noscript>
+	</div>
+</div>
+{% endblock %}
+
+{%- block script -%}
+{{ include_script("fleet_driver.bundle.js") }}
+{%- endblock -%}

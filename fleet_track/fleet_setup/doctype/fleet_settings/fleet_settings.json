@@ -1,0 +1,240 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-11-02 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "distance_unit",
+  "fuel_unit",
+  "column_break_2",
+  "currency",
+  "section_break_3",
+  "due_soon_distance",
+  "due_soon_days",
+  "column_break_4",
+  "auto_create_maintenance_plan",
+  "block_trips_when_overdue",
+  "section_break_5",
+  "expiry_alert_days",
+  "block_trips_when_expired",
+  "column_break_6",
+  "fleet_manager_email",
+  "section_break_7",
+  "fuel_variance_percent",
+  "column_break_8",
+  "max_odometer_jump",
+  "section_break_9",
+  "require_signature",
+  "require_photo",
+  "column_break_10",
+  "location_ping_seconds",
+  "location_retention_days",
+  "section_break_11",
+  "expense_approval_limit"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Units"
+  },
+  {
+   "default": "km",
+   "fieldname": "distance_unit",
+   "fieldtype": "Select",
+   "label": "Distance Unit",
+   "options": "km\nmi"
+  },
+  {
+   "default": "Litre",
+   "fieldname": "fuel_unit",
+   "fieldtype": "Select",
+   "label": "Fuel Unit",
+   "options": "Litre\nGallon"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Used for fuel, trip and maintenance amounts. Defaults to the system currency.",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Preventive Maintenance"
+  },
+  {
+   "default": "500",
+   "description": "A service is flagged Due Soon when it is this close (km/mi) to its due odometer.",
+   "fieldname": "due_soon_distance",
+   "fieldtype": "Int",
+   "label": "Due Soon Within (Distance)"
+  },
+  {
+   "default": "7",
+   "fieldname": "due_soon_days",
+   "fieldtype": "Int",
+   "label": "Due Soon Within (Days)"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "description": "Uses every active Service Type with an interval.",
+   "fieldname": "auto_create_maintenance_plan",
+   "fieldtype": "Check",
+   "label": "Create Maintenance Plan for New Vehicles"
+  },
+  {
+   "default": "0",
+   "fieldname": "block_trips_when_overdue",
+   "fieldtype": "Check",
+   "label": "Block Dispatch of Vehicles with Overdue Service"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Compliance"
+  },
+  {
+   "default": "30",
+   "fieldname": "expiry_alert_days",
+   "fieldtype": "Int",
+   "label": "Alert Before Expiry (Days)"
+  },
+  {
+   "default": "1",
+   "fieldname": "block_trips_when_expired",
+   "fieldtype": "Check",
+   "label": "Block Dispatch when Documents or Licence Expired"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Receives maintenance, compliance and incident alerts. Users with the Fleet Manager role are notified in the desk as well.",
+   "fieldname": "fleet_manager_email",
+   "fieldtype": "Data",
+   "label": "Fleet Manager Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Fuel Monitoring"
+  },
+  {
+   "default": "25",
+   "description": "Fuel logs whose efficiency differs from the vehicle target by more than this are flagged for review.",
+   "fieldname": "fuel_variance_percent",
+   "fieldtype": "Percent",
+   "label": "Flag Fuel Efficiency Deviation Above (%)"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "3000",
+   "description": "Readings that jump more than this since the previous one are rejected as typos. 0 disables the check.",
+   "fieldname": "max_odometer_jump",
+   "fieldtype": "Int",
+   "label": "Max Distance Between Readings"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Driver App"
+  },
+  {
+   "default": "1",
+   "fieldname": "require_signature",
+   "fieldtype": "Check",
+   "label": "Require Signature on Delivery"
+  },
+  {
+   "default": "0",
+   "fieldname": "require_photo",
+   "fieldtype": "Check",
+   "label": "Require Photo on Delivery"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "60",
+   "fieldname": "location_ping_seconds",
+   "fieldtype": "Int",
+   "label": "Location Update Interval (Seconds)"
+  },
+  {
+   "default": "90",
+   "fieldname": "location_retention_days",
+   "fieldtype": "Int",
+   "label": "Keep Location History (Days)"
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break",
+   "label": "Expenses"
+  },
+  {
+   "default": "0",
+   "description": "Expenses at or below this amount are approved automatically. 0 means every expense needs approval.",
+   "fieldname": "expense_approval_limit",
+   "fieldtype": "Currency",
+   "label": "Auto-Approve Trip Expenses Up To",
+   "options": "currency"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fleet Setup",
+ "name": "Fleet Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fleet Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

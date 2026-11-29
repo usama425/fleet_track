@@ -1,0 +1,411 @@
+{
+ "charts": [
+  {
+   "chart_name": "Fleet by Status",
+   "label": "Fleet by Status"
+  },
+  {
+   "chart_name": "Trips per Day",
+   "label": "Trips per Day"
+  },
+  {
+   "chart_name": "Fuel Spend",
+   "label": "Fuel Spend"
+  },
+  {
+   "chart_name": "Maintenance Spend",
+   "label": "Maintenance Spend"
+  },
+  {
+   "chart_name": "Incidents by Type",
+   "label": "Incidents by Type"
+  }
+ ],
+ "content": "[{\"id\": \"ft00000000\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Fleet at a Glance</b></span>\", \"col\": 12}}, {\"id\": \"ft00000001\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Vehicles\", \"col\": 3}}, {\"id\": \"ft00000002\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Vehicles on Trip\", \"col\": 3}}, {\"id\": \"ft00000003\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Vehicles in Maintenance\", \"col\": 3}}, {\"id\": \"ft00000004\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Drivers\", \"col\": 3}}, {\"id\": \"ft00000005\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Overdue Services\", \"col\": 3}}, {\"id\": \"ft00000006\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Expiring Documents\", \"col\": 3}}, {\"id\": \"ft00000007\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Incidents\", \"col\": 3}}, {\"id\": \"ft00000008\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Pending Expenses\", \"col\": 3}}, {\"id\": \"ft00000009\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"ft00000010\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Fleet by Status\", \"col\": 4}}, {\"id\": \"ft00000011\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Trips per Day\", \"col\": 8}}, {\"id\": \"ft00000012\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Fuel Spend\", \"col\": 6}}, {\"id\": \"ft00000013\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Maintenance Spend\", \"col\": 6}}, {\"id\": \"ft00000014\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Incidents by Type\", \"col\": 12}}, {\"id\": \"ft00000015\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"ft00000016\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Quick Access</b></span>\", \"col\": 12}}, {\"id\": \"ft00000017\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fleet Map\", \"col\": 4}}, {\"id\": \"ft00000018\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"All Trips\", \"col\": 4}}, {\"id\": \"ft00000019\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trips in Progress\", \"col\": 4}}, {\"id\": \"ft00000020\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pending Expenses\", \"col\": 4}}, {\"id\": \"ft00000021\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Maintenance Due\", \"col\": 4}}, {\"id\": \"ft00000022\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Fuel Efficiency\", \"col\": 4}}, {\"id\": \"ft00000023\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"ft00000024\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Masters and Reports</b></span>\", \"col\": 12}}, {\"id\": \"ft00000025\", \"type\": \"card\", \"data\": {\"card_name\": \"Fleet\", \"col\": 4}}, {\"id\": \"ft00000026\", \"type\": \"card\", \"data\": {\"card_name\": \"Operations\", \"col\": 4}}, {\"id\": \"ft00000027\", \"type\": \"card\", \"data\": {\"card_name\": \"Maintenance\", \"col\": 4}}, {\"id\": \"ft00000028\", \"type\": \"card\", \"data\": {\"card_name\": \"Compliance\", \"col\": 4}}, {\"id\": \"ft00000029\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}]",
+ "creation": "2026-11-02 10:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "list",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "FleetTrack",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Fleet",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Fleet Vehicle",
+   "link_count": 0,
+   "link_to": "Fleet Vehicle",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Fleet Driver",
+   "link_count": 0,
+   "link_to": "Fleet Driver",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Vehicle Type",
+   "link_count": 0,
+   "link_to": "Vehicle Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Fleet Settings",
+   "link_count": 0,
+   "link_to": "Fleet Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Operations",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Fleet Trip",
+   "link_count": 0,
+   "link_to": "Fleet Trip",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Delivery Proof",
+   "link_count": 0,
+   "link_to": "Delivery Proof",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Fuel Log",
+   "link_count": 0,
+   "link_to": "Fuel Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Trip Expense",
+   "link_count": 0,
+   "link_to": "Trip Expense",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Vehicle Location Log",
+   "link_count": 0,
+   "link_to": "Vehicle Location Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Maintenance",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Maintenance Plan",
+   "link_count": 0,
+   "link_to": "Maintenance Plan",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Service Record",
+   "link_count": 0,
+   "link_to": "Service Record",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Service Type",
+   "link_count": 0,
+   "link_to": "Service Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Tyre",
+   "link_count": 0,
+   "link_to": "Tyre",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Compliance",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Vehicle Document",
+   "link_count": 0,
+   "link_to": "Vehicle Document",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Vehicle Document Type",
+   "link_count": 0,
+   "link_to": "Vehicle Document Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Fleet Incident",
+   "link_count": 0,
+   "link_to": "Fleet Incident",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Trip Summary",
+   "link_count": 0,
+   "link_to": "Trip Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Fuel Efficiency",
+   "link_count": 0,
+   "link_to": "Fuel Efficiency",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Vehicle Cost Analysis",
+   "link_count": 0,
+   "link_to": "Vehicle Cost Analysis",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Driver Performance",
+   "link_count": 0,
+   "link_to": "Driver Performance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Maintenance Due",
+   "link_count": 0,
+   "link_to": "Maintenance Due",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Compliance Expiry",
+   "link_count": 0,
+   "link_to": "Compliance Expiry",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fleet Setup",
+ "name": "FleetTrack",
+ "number_cards": [
+  {
+   "label": "Total Vehicles",
+   "number_card_name": "Total Vehicles"
+  },
+  {
+   "label": "Vehicles on Trip",
+   "number_card_name": "Vehicles on Trip"
+  },
+  {
+   "label": "Vehicles in Maintenance",
+   "number_card_name": "Vehicles in Maintenance"
+  },
+  {
+   "label": "Active Drivers",
+   "number_card_name": "Active Drivers"
+  },
+  {
+   "label": "Overdue Services",
+   "number_card_name": "Overdue Services"
+  },
+  {
+   "label": "Expiring Documents",
+   "number_card_name": "Expiring Documents"
+  },
+  {
+   "label": "Open Incidents",
+   "number_card_name": "Open Incidents"
+  },
+  {
+   "label": "Pending Expenses",
+   "number_card_name": "Pending Expenses"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Fleet Manager"
+  },
+  {
+   "role": "Dispatcher"
+  },
+  {
+   "role": "Fleet Mechanic"
+  }
+ ],
+ "sequence_id": 11.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Fleet Map",
+   "link_to": "fleet-map",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "All Trips",
+   "link_to": "Fleet Trip",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "",
+   "label": "Trips in Progress",
+   "link_to": "Fleet Trip",
+   "stats_filter": "{\"status\": \"In Progress\"}",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "Pending Expenses",
+   "link_to": "Trip Expense",
+   "stats_filter": "{\"status\": \"Pending\"}",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Maintenance Due",
+   "link_to": "Maintenance Due",
+   "stats_filter": "",
+   "type": "Report"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Fuel Efficiency",
+   "link_to": "Fuel Efficiency",
+   "stats_filter": "",
+   "type": "Report"
+  }
+ ],
+ "title": "FleetTrack"
+}

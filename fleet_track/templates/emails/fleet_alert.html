@@ -1,0 +1,10 @@
+<div style="font-family: Arial, Helvetica, sans-serif; color: #1f2933; max-width: 560px;">
+	<h3 style="margin: 0 0 12px; color: #0b5cad;">{{ subject }}</h3>
+	<div style="line-height: 1.5;">{{ message }}</div>
+	{% if link %}
+	<p style="margin-top: 16px;">
+		<a href="{{ link }}" style="background: #0b5cad; color: #fff; padding: 8px 14px; border-radius: 6px; text-decoration: none;">{{ _("Open in FleetTrack") }}</a>
+	</p>
+	{% endif %}
+	<p style="color: #7b8794; font-size: 12px; margin-top: 24px;">{{ _("Sent automatically by FleetTrack.") }}</p>
+</div>

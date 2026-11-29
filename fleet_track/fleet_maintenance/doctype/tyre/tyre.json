@@ -1,0 +1,256 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:serial_no",
+ "creation": "2026-11-02 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "serial_no",
+  "brand",
+  "size",
+  "column_break_1",
+  "status",
+  "vehicle",
+  "position",
+  "column_break_2",
+  "purchase_date",
+  "purchase_cost",
+  "supplier_name",
+  "section_break_3",
+  "expected_life",
+  "new_tread_depth",
+  "min_tread_depth",
+  "column_break_4",
+  "fitted_odometer",
+  "distance_run",
+  "current_tread_depth",
+  "column_break_5",
+  "wear_percent",
+  "cost_per_distance",
+  "section_break_6",
+  "movements"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "serial_no",
+   "fieldtype": "Data",
+   "label": "Serial Number",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "brand",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Brand",
+   "reqd": 1
+  },
+  {
+   "description": "e.g. 295/80 R22.5",
+   "fieldname": "size",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Size",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "In Stock",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "In Stock\nFitted\nScrapped",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vehicle",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Fitted To",
+   "no_copy": 1,
+   "options": "Fleet Vehicle",
+   "read_only": 1
+  },
+  {
+   "fieldname": "position",
+   "fieldtype": "Select",
+   "label": "Position",
+   "no_copy": 1,
+   "options": "\nFront Left\nFront Right\nRear Left Outer\nRear Left Inner\nRear Right Outer\nRear Right Inner\nSpare",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "purchase_date",
+   "fieldtype": "Date",
+   "label": "Purchase Date"
+  },
+  {
+   "fieldname": "purchase_cost",
+   "fieldtype": "Currency",
+   "label": "Purchase Cost"
+  },
+  {
+   "fieldname": "supplier_name",
+   "fieldtype": "Data",
+   "label": "Supplier"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Wear"
+  },
+  {
+   "default": "60000",
+   "fieldname": "expected_life",
+   "fieldtype": "Float",
+   "label": "Expected Life (Distance)"
+  },
+  {
+   "default": "16",
+   "fieldname": "new_tread_depth",
+   "fieldtype": "Float",
+   "label": "New Tread Depth (mm)"
+  },
+  {
+   "default": "3",
+   "fieldname": "min_tread_depth",
+   "fieldtype": "Float",
+   "label": "Replace At Tread Depth (mm)"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fitted_odometer",
+   "fieldtype": "Float",
+   "label": "Odometer When Fitted",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "distance_run",
+   "fieldtype": "Float",
+   "label": "Total Distance Run",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "current_tread_depth",
+   "fieldtype": "Float",
+   "label": "Last Tread Depth (mm)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "wear_percent",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Wear",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cost_per_distance",
+   "fieldtype": "Currency",
+   "label": "Cost per Distance",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "History"
+  },
+  {
+   "fieldname": "movements",
+   "fieldtype": "Table",
+   "label": "Movements",
+   "no_copy": 1,
+   "options": "Tyre Movement",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fleet Maintenance",
+ "name": "Tyre",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fleet Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fleet Mechanic",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Dispatcher",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "brand,size,vehicle,status",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
