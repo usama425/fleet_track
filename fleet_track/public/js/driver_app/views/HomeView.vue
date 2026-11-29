@@ -31,47 +31,58 @@
 	</section>
 </template>
 
-<script setup>
-import { computed, onMounted, ref } from "vue";
+<script>
 import { get } from "../api";
 import { formatNumber, loadContext, setting, state, toast } from "../store";
 import TripCard from "../components/TripCard.vue";
 
-const active = ref([]);
-const upcoming = ref([]);
-const loading = ref(true);
-
-const driver = computed(() => state.context.driver);
-const vehicle = computed(() => state.context.vehicle);
-const unit = computed(() => setting("distance_unit", "km"));
-const firstName = computed(() => (driver.value.full_name || "").split(" ")[0]);
-
-const warnings = computed(() => {
-	const list = [];
-	if (driver.value.license_status === "Expired") list.push(__("Your driving licence has expired."));
-	else if (driver.value.license_status === "Expiring Soon")
-		list.push(__("Your driving licence expires on {0}.", [driver.value.license_expiry]));
-	if (vehicle.value && vehicle.value.document_issues) list.push(...vehicle.value.document_issues);
-	if (state.gps.status === "denied") list.push(__("Location is blocked. Allow location access so dispatch can see you."));
-	return list;
-});
-
-async function load() {
-	loading.value = true;
-	try {
-		const [a, u] = await Promise.all([get("get_my_trips", { scope: "active" }), get("get_my_trips", { scope: "upcoming" })]);
-		active.value = a || [];
-		upcoming.value = u || [];
-	} catch (e) {
-		toast(e.message, "error");
-	} finally {
-		loading.value = false;
-	}
-}
-
-async function refresh() {
-	await Promise.all([loadContext(), load()]);
-}
-
-onMounted(load);
+export default {
+	name: "HomeView",
+	components: { TripCard },
+	data() {
+		return { active: [], upcoming: [], loading: true };
+	},
+	computed: {
+		driver: () => state.context.driver,
+		vehicle: () => state.context.vehicle,
+		unit: () => setting("distance_unit", "km"),
+		firstName() {
+			return (this.driver.full_name || "").split(" ")[0];
+		},
+		warnings() {
+			const list = [];
+			if (this.driver.license_status === "Expired") list.push(__("Your driving licence has expired."));
+			else if (this.driver.license_status === "Expiring Soon")
+				list.push(__("Your driving licence expires on {0}.", [this.driver.license_expiry]));
+			if (this.vehicle && this.vehicle.document_issues) list.push(...this.vehicle.document_issues);
+			if (state.gps.status === "denied")
+				list.push(__("Location is blocked. Allow location access so dispatch can see you."));
+			return list;
+		},
+	},
+	mounted() {
+		this.load();
+	},
+	methods: {
+		formatNumber,
+		async load() {
+			this.loading = true;
+			try {
+				const [a, u] = await Promise.all([
+					get("get_my_trips", { scope: "active" }),
+					get("get_my_trips", { scope: "upcoming" }),
+				]);
+				this.active = a || [];
+				this.upcoming = u || [];
+			} catch (e) {
+				toast(e.message, "error");
+			} finally {
+				this.loading = false;
+			}
+		},
+		async refresh() {
+			await Promise.all([loadContext(), this.load()]);
+		},
+	},
+};
 </script>

@@ -29,22 +29,31 @@
 	</section>
 </template>
 
-<script setup>
-import { computed, reactive } from "vue";
+<script>
 import { post } from "../api";
 import { back, navigate, run, state, toast } from "../store";
 import PhotoInput from "../components/PhotoInput.vue";
 
-const props = defineProps({ tripId: String });
-const types = computed(() => state.context.options.expense_types || []);
-const form = reactive({ expense_type: "", amount: "", paid_by_driver: true, description: "", receipt: "" });
-
-async function submit() {
-	if (!form.expense_type) return toast(__("Choose the expense type."), "error");
-	const saved = await run(() => post("add_expense", { ...form, trip: props.tripId }));
-	if (saved) {
-		toast(saved.status === "Approved" ? __("Expense approved") : __("Expense sent for approval"), "success");
-		navigate(`/trip/${encodeURIComponent(props.tripId)}`);
-	}
-}
+export default {
+	name: "ExpenseView",
+	components: { PhotoInput },
+	props: { tripId: String },
+	data() {
+		return { form: { expense_type: "", amount: "", paid_by_driver: true, description: "", receipt: "" } };
+	},
+	computed: {
+		types: () => state.context.options.expense_types || [],
+	},
+	methods: {
+		back,
+		async submit() {
+			if (!this.form.expense_type) return toast(__("Choose the expense type."), "error");
+			const saved = await run(() => post("add_expense", { ...this.form, trip: this.tripId }));
+			if (saved) {
+				toast(saved.status === "Approved" ? __("Expense approved") : __("Expense sent for approval"), "success");
+				navigate(`/trip/${encodeURIComponent(this.tripId)}`);
+			}
+		},
+	},
+};
 </script>

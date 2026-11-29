@@ -101,80 +101,99 @@
 	<div v-else class="fd-empty">{{ __("Loading…") }}</div>
 </template>
 
-<script setup>
-import { computed, onMounted, ref } from "vue";
+<script>
 import { get, post } from "../api";
 import {
 	back, currentPosition, formatDateTime, formatMoney, formatNumber, loadContext, navigate, run, setting, toast,
 } from "../store";
 import PromptDialog from "../components/PromptDialog.vue";
 
-const props = defineProps({ tripId: String });
-const trip = ref(null);
-const dialog = ref(null);
-
-const unit = computed(() => setting("distance_unit", "km"));
-const fuelUnit = computed(() => setting("fuel_unit", "Litre"));
-const canStart = computed(() => ["Planned", "Dispatched"].includes(trip.value.status));
-const pending = computed(() => trip.value.stops.filter((s) => ["Pending", "Arrived"].includes(s.status)));
-const doneCount = computed(() => trip.value.stops.length - pending.value.length);
-const pendingMessage = computed(() =>
-	pending.value.length
-		? __("{0} stop(s) are not finished and will be marked Skipped.", [pending.value.length])
-		: __("All stops are done. Enter the final odometer reading.")
-);
-
-const slug = (s) => String(s || "").toLowerCase().replace(/\s+/g, "-");
-
-function mapLink(stop) {
-	if (stop.latitude && stop.longitude)
-		return `https://www.google.com/maps/dir/?api=1&destination=${stop.latitude},${stop.longitude}`;
-	if (stop.address) return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(stop.address)}`;
-	return null;
-}
-
-async function load() {
-	try {
-		trip.value = await get("get_trip", { trip: props.tripId });
-	} catch (e) {
-		toast(e.message, "error");
-		navigate("/");
-	}
-}
-
-async function start({ value }) {
-	const pos = await currentPosition();
-	const result = await run(
-		() => post("start_trip", { trip: props.tripId, odometer: value, ...(pos || {}) }),
-		__("Trip started. Drive safe!")
-	);
-	if (result) {
-		trip.value = result;
-		dialog.value = null;
-		loadContext();
-	}
-}
-
-function askComplete() {
-	dialog.value = "complete";
-}
-
-async function complete({ value, notes }) {
-	const result = await run(
-		() => post("complete_trip", { trip: props.tripId, odometer: value, notes, skip_pending: pending.value.length ? 1 : 0 }),
-		__("Trip completed")
-	);
-	if (result) {
-		trip.value = result;
-		dialog.value = null;
-		loadContext();
-	}
-}
-
-async function arrive(stop) {
-	const result = await run(() => post("arrive_at_stop", { trip: props.tripId, stop: stop.name }));
-	if (result) trip.value = result;
-}
-
-onMounted(load);
+export default {
+	name: "TripView",
+	components: { PromptDialog },
+	props: { tripId: String },
+	data() {
+		return { trip: null, dialog: null };
+	},
+	computed: {
+		unit: () => setting("distance_unit", "km"),
+		fuelUnit: () => setting("fuel_unit", "Litre"),
+		canStart() {
+			return ["Planned", "Dispatched"].includes(this.trip.status);
+		},
+		pending() {
+			return this.trip.stops.filter((s) => ["Pending", "Arrived"].includes(s.status));
+		},
+		doneCount() {
+			return this.trip.stops.length - this.pending.length;
+		},
+		pendingMessage() {
+			return this.pending.length
+				? __("{0} stop(s) are not finished and will be marked Skipped.", [this.pending.length])
+				: __("All stops are done. Enter the final odometer reading.");
+		},
+	},
+	mounted() {
+		this.load();
+	},
+	methods: {
+		back,
+		formatDateTime,
+		formatMoney,
+		formatNumber,
+		navigate,
+		slug: (s) => String(s || "").toLowerCase().replace(/\s+/g, "-"),
+		mapLink(stop) {
+			if (stop.latitude && stop.longitude)
+				return `https://www.google.com/maps/dir/?api=1&destination=${stop.latitude},${stop.longitude}`;
+			if (stop.address)
+				return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(stop.address)}`;
+			return null;
+		},
+		async load() {
+			try {
+				this.trip = await get("get_trip", { trip: this.tripId });
+			} catch (e) {
+				toast(e.message, "error");
+				navigate("/");
+			}
+		},
+		async start({ value }) {
+			const pos = await currentPosition();
+			const result = await run(
+				() => post("start_trip", { trip: this.tripId, odometer: value, ...(pos || {}) }),
+				__("Trip started. Drive safe!")
+			);
+			if (result) {
+				this.trip = result;
+				this.dialog = null;
+				loadContext();
+			}
+		},
+		askComplete() {
+			this.dialog = "complete";
+		},
+		async complete({ value, notes }) {
+			const result = await run(
+				() =>
+					post("complete_trip", {
+						trip: this.tripId,
+						odometer: value,
+						notes,
+						skip_pending: this.pending.length ? 1 : 0,
+					}),
+				__("Trip completed")
+			);
+			if (result) {
+				this.trip = result;
+				this.dialog = null;
+				loadContext();
+			}
+		},
+		async arrive(stop) {
+			const result = await run(() => post("arrive_at_stop", { trip: this.tripId, stop: stop.name }));
+			if (result) this.trip = result;
+		},
+	},
+};
 </script>

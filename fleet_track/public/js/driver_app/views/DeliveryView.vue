@@ -46,56 +46,66 @@
 	<div v-else class="fd-empty">{{ __("Loading…") }}</div>
 </template>
 
-<script setup>
-import { computed, onMounted, reactive, ref } from "vue";
+<script>
 import { get, post } from "../api";
 import { back, currentPosition, navigate, run, setting, state, toast } from "../store";
 import SignaturePad from "../components/SignaturePad.vue";
 import PhotoInput from "../components/PhotoInput.vue";
 
-const props = defineProps({ tripId: String, stopId: String });
-const stop = ref(null);
-const form = reactive({
-	status: "Delivered",
-	recipient_name: "",
-	recipient_phone: "",
-	signature: "",
-	failure_reason: "",
-	photo: "",
-	notes: "",
-});
-
-const outcomes = [
-	{ value: "Delivered", label: __("Delivered"), tone: "success" },
-	{ value: "Partially Delivered", label: __("Partial"), tone: "warning" },
-	{ value: "Failed", label: __("Failed"), tone: "danger" },
-];
-const failureReasons = computed(() => state.context.options.failure_reasons || []);
-const requireSignature = computed(() => !!setting("require_signature", 0));
-const requirePhoto = computed(() => !!setting("require_photo", 0));
-
-onMounted(async () => {
-	try {
-		const trip = await get("get_trip", { trip: props.tripId });
-		stop.value = trip.stops.find((s) => s.name === props.stopId);
-		if (!stop.value) throw new Error(__("Stop not found"));
-		form.recipient_phone = stop.value.contact_phone || "";
-	} catch (e) {
-		toast(e.message, "error");
-		navigate("/");
-	}
-});
-
-async function submit() {
-	if (form.status !== "Failed") {
-		if (requireSignature.value && !form.signature) return toast(__("Please collect the signature."), "error");
-		if (requirePhoto.value && !form.photo) return toast(__("Please take a photo."), "error");
-	}
-	const pos = await currentPosition(5000);
-	const result = await run(
-		() => post("submit_delivery", { trip: props.tripId, stop: props.stopId, ...form, ...(pos || {}) }),
-		__("Proof of delivery saved")
-	);
-	if (result) navigate(`/trip/${encodeURIComponent(props.tripId)}`);
-}
+export default {
+	name: "DeliveryView",
+	components: { SignaturePad, PhotoInput },
+	props: { tripId: String, stopId: String },
+	data() {
+		return {
+			stop: null,
+			form: {
+				status: "Delivered",
+				recipient_name: "",
+				recipient_phone: "",
+				signature: "",
+				failure_reason: "",
+				photo: "",
+				notes: "",
+			},
+			outcomes: [
+				{ value: "Delivered", label: __("Delivered"), tone: "success" },
+				{ value: "Partially Delivered", label: __("Partial"), tone: "warning" },
+				{ value: "Failed", label: __("Failed"), tone: "danger" },
+			],
+		};
+	},
+	computed: {
+		failureReasons: () => state.context.options.failure_reasons || [],
+		requireSignature: () => !!setting("require_signature", 0),
+		requirePhoto: () => !!setting("require_photo", 0),
+	},
+	async mounted() {
+		try {
+			const trip = await get("get_trip", { trip: this.tripId });
+			this.stop = trip.stops.find((s) => s.name === this.stopId);
+			if (!this.stop) throw new Error(__("Stop not found"));
+			this.form.recipient_phone = this.stop.contact_phone || "";
+		} catch (e) {
+			toast(e.message, "error");
+			navigate("/");
+		}
+	},
+	methods: {
+		back,
+		async submit() {
+			if (this.form.status !== "Failed") {
+				if (this.requireSignature && !this.form.signature)
+					return toast(__("Please collect the signature."), "error");
+				if (this.requirePhoto && !this.form.photo) return toast(__("Please take a photo."), "error");
+			}
+			const pos = await currentPosition(5000);
+			const result = await run(
+				() => post("submit_delivery", { trip: this.tripId, stop: this.stopId, ...this.form, ...(pos || {}) }),
+				__("Proof of delivery saved")
+			);
+			if (result) navigate(`/trip/${encodeURIComponent(this.tripId)}`);
+		},
+	},
+};
 </script>

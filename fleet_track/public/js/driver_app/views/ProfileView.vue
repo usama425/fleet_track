@@ -42,21 +42,29 @@
 	</section>
 </template>
 
-<script setup>
-import { computed } from "vue";
+<script>
 import { logout } from "../api";
 import { formatNumber, setting, state } from "../store";
 
-const driver = computed(() => state.context.driver);
-const vehicle = computed(() => state.context.vehicle);
-const unit = computed(() => setting("distance_unit", "km"));
-const initials = computed(() =>
-	(driver.value.full_name || "?")
-		.split(" ")
-		.map((p) => p[0])
-		.slice(0, 2)
-		.join("")
-		.toUpperCase()
-);
-const slug = (s) => String(s || "").toLowerCase().replace(/\s+/g, "-");
+export default {
+	name: "ProfileView",
+	computed: {
+		driver: () => state.context.driver,
+		vehicle: () => state.context.vehicle,
+		unit: () => setting("distance_unit", "km"),
+		initials() {
+			return (this.driver.full_name || "?")
+				.split(" ")
+				.map((p) => p[0])
+				.slice(0, 2)
+				.join("")
+				.toUpperCase();
+		},
+	},
+	methods: {
+		formatNumber,
+		logout,
+		slug: (s) => String(s || "").toLowerCase().replace(/\s+/g, "-"),
+	},
+};
 </script>

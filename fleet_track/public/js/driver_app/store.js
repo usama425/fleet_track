@@ -1,8 +1,8 @@
 // Shared state, hash routing and GPS tracking for the driver app.
-import { reactive } from "vue";
+import Vue from "vue";
 import { get, post } from "./api";
 
-export const state = reactive({
+export const state = Vue.observable({
 	ready: false,
 	error: null,
 	context: null,

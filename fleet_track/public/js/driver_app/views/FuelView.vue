@@ -46,35 +46,50 @@
 	</section>
 </template>
 
-<script setup>
-import { computed, reactive, ref } from "vue";
+<script>
 import { post } from "../api";
 import { back, formatMoney, formatNumber, run, setting, state } from "../store";
 import PhotoInput from "../components/PhotoInput.vue";
 
-const props = defineProps({ tripId: String });
-const vehicle = computed(() => state.context.vehicle);
-const unit = computed(() => setting("distance_unit", "km"));
-const fuelUnit = computed(() => setting("fuel_unit", "Litre"));
-const paymentMethods = computed(() => state.context.options.payment_methods || []);
-const result = ref(null);
-
-const form = reactive({
-	odometer: vehicle.value ? vehicle.value.current_odometer || "" : "",
-	quantity: "",
-	price_per_unit: "",
-	full_tank: true,
-	payment_method: (state.context.options.payment_methods || [])[0] || "",
-	station: "",
-	receipt: "",
-});
-const total = computed(() => Number(form.quantity || 0) * Number(form.price_per_unit || 0));
-
-async function submit() {
-	const saved = await run(() => post("log_fuel", { ...form, trip: props.tripId }), __("Fuel logged"));
-	if (saved) {
-		result.value = saved;
-		Object.assign(form, { quantity: "", price_per_unit: "", station: "", receipt: "" });
-	}
-}
+export default {
+	name: "FuelView",
+	components: { PhotoInput },
+	props: { tripId: String },
+	data() {
+		const vehicle = state.context.vehicle;
+		return {
+			result: null,
+			form: {
+				odometer: vehicle ? vehicle.current_odometer || "" : "",
+				quantity: "",
+				price_per_unit: "",
+				full_tank: true,
+				payment_method: (state.context.options.payment_methods || [])[0] || "",
+				station: "",
+				receipt: "",
+			},
+		};
+	},
+	computed: {
+		vehicle: () => state.context.vehicle,
+		unit: () => setting("distance_unit", "km"),
+		fuelUnit: () => setting("fuel_unit", "Litre"),
+		paymentMethods: () => state.context.options.payment_methods || [],
+		total() {
+			return Number(this.form.quantity || 0) * Number(this.form.price_per_unit || 0);
+		},
+	},
+	methods: {
+		back,
+		formatMoney,
+		formatNumber,
+		async submit() {
+			const saved = await run(() => post("log_fuel", { ...this.form, trip: this.tripId }), __("Fuel logged"));
+			if (saved) {
+				this.result = saved;
+				Object.assign(this.form, { quantity: "", price_per_unit: "", station: "", receipt: "" });
+			}
+		},
+	},
+};
 </script>

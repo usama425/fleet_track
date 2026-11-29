@@ -50,8 +50,7 @@
 	</div>
 </template>
 
-<script setup>
-import { computed, onMounted } from "vue";
+<script>
 import { logout } from "./api";
 import { state, init, loadContext, navigate } from "./store";
 import HomeView from "./views/HomeView.vue";
@@ -74,30 +73,44 @@ const VIEWS = {
 	profile: ProfileView,
 };
 
-const view = computed(() => VIEWS[state.route.name] || HomeView);
-const routeKey = computed(() => state.route.name + JSON.stringify(state.route.params));
-
-const gpsLabel = computed(
-	() =>
-		({
-			on: __("GPS on"),
-			starting: __("GPS…"),
-			denied: __("GPS off"),
-			unsupported: __("No GPS"),
-		})[state.gps.status] || ""
-);
-const gpsTitle = computed(() =>
-	state.gps.error
-		? state.gps.error
-		: state.gps.lastSent
-		? __("Last location sent at {0}", [state.gps.lastSent.toLocaleTimeString()])
-		: ""
-);
-
-function reload() {
-	state.ready = false;
-	loadContext();
-}
-
-onMounted(init);
+export default {
+	name: "DriverApp",
+	data() {
+		return { state };
+	},
+	computed: {
+		view() {
+			return VIEWS[this.state.route.name] || HomeView;
+		},
+		routeKey() {
+			return this.state.route.name + JSON.stringify(this.state.route.params);
+		},
+		gpsLabel() {
+			const labels = {
+				on: __("GPS on"),
+				starting: __("GPS…"),
+				denied: __("GPS off"),
+				unsupported: __("No GPS"),
+			};
+			return labels[this.state.gps.status] || "";
+		},
+		gpsTitle() {
+			if (this.state.gps.error) return this.state.gps.error;
+			return this.state.gps.lastSent
+				? __("Last location sent at {0}", [this.state.gps.lastSent.toLocaleTimeString()])
+				: "";
+		},
+	},
+	mounted() {
+		init();
+	},
+	methods: {
+		logout,
+		navigate,
+		reload() {
+			this.state.ready = false;
+			loadContext();
+		},
+	},
+};
 </script>

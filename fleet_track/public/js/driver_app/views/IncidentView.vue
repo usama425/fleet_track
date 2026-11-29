@@ -39,32 +39,44 @@
 	</section>
 </template>
 
-<script setup>
-import { computed, reactive, ref } from "vue";
+<script>
 import { post } from "../api";
 import { back, currentPosition, navigate, run, state, toast } from "../store";
 import PhotoInput from "../components/PhotoInput.vue";
 
-const props = defineProps({ tripId: String });
-const types = computed(() => state.context.options.incident_types || []);
-const severities = computed(() => state.context.options.severities || []);
-const sent = ref(null);
-const form = reactive({
-	incident_type: "",
-	severity: "Minor",
-	description: "",
-	location: "",
-	vehicle_drivable: true,
-	injuries: false,
-	photo: "",
-});
-
-async function submit() {
-	if (!form.incident_type) return toast(__("Choose what happened."), "error");
-	const pos = await currentPosition(5000);
-	const saved = await run(() =>
-		post("report_incident", { ...form, trip: props.tripId || state.context.active_trip, ...(pos || {}) })
-	);
-	if (saved) sent.value = saved.name;
-}
+export default {
+	name: "IncidentView",
+	components: { PhotoInput },
+	props: { tripId: String },
+	data() {
+		return {
+			sent: null,
+			form: {
+				incident_type: "",
+				severity: "Minor",
+				description: "",
+				location: "",
+				vehicle_drivable: true,
+				injuries: false,
+				photo: "",
+			},
+		};
+	},
+	computed: {
+		types: () => state.context.options.incident_types || [],
+		severities: () => state.context.options.severities || [],
+	},
+	methods: {
+		back,
+		navigate,
+		async submit() {
+			if (!this.form.incident_type) return toast(__("Choose what happened."), "error");
+			const pos = await currentPosition(5000);
+			const saved = await run(() =>
+				post("report_incident", { ...this.form, trip: this.tripId || state.context.active_trip, ...(pos || {}) })
+			);
+			if (saved) this.sent = saved.name;
+		},
+	},
+};
 </script>

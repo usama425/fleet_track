@@ -26,27 +26,29 @@
 	</div>
 </template>
 
-<script setup>
-import { nextTick, onMounted, ref } from "vue";
-
-const props = defineProps({
-	title: String,
-	message: String,
-	label: String,
-	confirmLabel: String,
-	initial: [Number, String],
-	min: [Number, String],
-	withNotes: Boolean,
-	tone: String,
-});
-const emit = defineEmits(["close", "confirm"]);
-const value = ref(props.initial || "");
-const notes = ref("");
-const input = ref(null);
-
-function submit() {
-	emit("confirm", { value: value.value, notes: notes.value });
-}
-
-onMounted(() => nextTick(() => input.value && input.value.focus()));
+<script>
+export default {
+	name: "PromptDialog",
+	props: {
+		title: String,
+		message: String,
+		label: String,
+		confirmLabel: String,
+		initial: [Number, String],
+		min: [Number, String],
+		withNotes: Boolean,
+		tone: String,
+	},
+	data() {
+		return { value: this.initial || "", notes: "" };
+	},
+	mounted() {
+		this.$nextTick(() => this.$refs.input && this.$refs.input.focus());
+	},
+	methods: {
+		submit() {
+			this.$emit("confirm", { value: this.value, notes: this.notes });
+		},
+	},
+};
 </script>

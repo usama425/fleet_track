@@ -10,7 +10,7 @@ Vehicles · Drivers · Trips & Proof of Delivery · Live Map · Fuel Analytics �
 
 ![Frappe](https://img.shields.io/badge/Frappe-v14%20%7C%20v15%20%7C%20v16-0089FF?logo=frappe&logoColor=white)
 ![ERPNext](https://img.shields.io/badge/ERPNext-optional-2F9E44)
-![Vue](https://img.shields.io/badge/Vue-3-42b883?logo=vuedotjs&logoColor=white)
+![Vue](https://img.shields.io/badge/Vue-2%20on%20v14-42b883?logo=vuedotjs&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
@@ -168,7 +168,7 @@ Use the branch that matches your bench:
 cd ~/frappe-bench
 
 # get the app (the branch must match your Frappe version)
-bench get-app https://github.com/usama425/fleet_track --branch version-15
+bench get-app https://github.com/usama425/fleet_track --branch version-14
 
 # install on any site (ERPNext is optional)
 bench --site your-site.local install-app fleet_track
