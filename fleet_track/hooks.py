@@ -13,7 +13,7 @@ add_to_apps_screen = [
 		"name": "fleet_track",
 		"logo": "/assets/fleet_track/images/fleettrack-logo.svg",
 		"title": "FleetTrack",
-		"route": "/desk/fleettrack",
+		"route": "/app/fleettrack",
 		"has_permission": "fleet_track.utils.permissions.has_app_permission",
 	}
 ]

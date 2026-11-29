@@ -167,7 +167,7 @@ def after_install():
 	setup_settings()
 	sync_custom_fields()
 	frappe.db.commit()
-	print(_("FleetTrack installed. Open /desk/fleettrack to get started."))
+	print(_("FleetTrack installed. Open /app/fleettrack to get started."))
 
 
 def after_migrate():

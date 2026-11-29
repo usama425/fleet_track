@@ -33,7 +33,7 @@ def require_setting(fieldname: str, label: str):
 	if not value:
 		frappe.throw(
 			_("Set {0} in {1} first.").format(
-				frappe.bold(_(label)), '<a href="/desk/fleet-settings">' + _("Fleet Settings") + "</a>"
+				frappe.bold(_(label)), '<a href="/app/fleet-settings">' + _("Fleet Settings") + "</a>"
 			),
 			title=_("Missing Setting"),
 		)

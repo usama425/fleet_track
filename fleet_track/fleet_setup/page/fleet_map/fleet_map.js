@@ -167,10 +167,10 @@ frappe.provide("fleet_track");
 
 		popup(v) {
 			const trip = v.trip
-				? `<br>${__("Trip")}: <a href="/desk/fleet-trip/${encodeURIComponent(v.trip.name)}">${esc(v.trip.name)}</a> → ${esc(v.trip.destination)}`
+				? `<br>${__("Trip")}: <a href="/app/fleet-trip/${encodeURIComponent(v.trip.name)}">${esc(v.trip.name)}</a> → ${esc(v.trip.destination)}`
 				: "";
 			const speed = v.last_speed ? `<br>${__("Speed")}: ${format_number(v.last_speed, null, 0)} km/h` : "";
-			return `<b><a href="/desk/fleet-vehicle/${encodeURIComponent(v.name)}">${esc(v.name)}</a></b> ${esc(v.vehicle_name || "")}
+			return `<b><a href="/app/fleet-vehicle/${encodeURIComponent(v.name)}">${esc(v.name)}</a></b> ${esc(v.vehicle_name || "")}
 				<br>${fleet_track.status_badge(v.status)} ${esc(v.driver_name || "")}${trip}${speed}
 				<br><span class="text-muted">${v.last_location_on ? esc(frappe.datetime.prettyDate(v.last_location_on)) : ""}</span>`;
 		}

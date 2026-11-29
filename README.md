@@ -168,7 +168,7 @@ Use the branch that matches your bench:
 cd ~/frappe-bench
 
 # get the app (the branch must match your Frappe version)
-bench get-app https://github.com/usama425/fleet_track --branch version-16
+bench get-app https://github.com/usama425/fleet_track --branch version-15
 
 # install on any site (ERPNext is optional)
 bench --site your-site.local install-app fleet_track
@@ -191,7 +191,7 @@ On install, FleetTrack creates:
 
 ## Getting started
 
-1. Open **FleetTrack** from the apps screen (the sidebar on v14), or go to `/desk/fleettrack`.
+1. Open **FleetTrack** from the apps screen (the sidebar on v14), or go to `/app/fleettrack`.
 2. Check **Fleet Settings**: units (km/mi, litre/gallon), alert days, dispatch blocking rules and driver app options.
 3. Add a **Fleet Vehicle**. A **Maintenance Plan** is created for it automatically.
 4. Add its **Vehicle Documents** (insurance, registration and so on).

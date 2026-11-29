@@ -244,7 +244,7 @@ def _send_digest(recipient, stats):
 			recipients=[recipient],
 			subject=_("FleetTrack weekly summary"),
 			template="fleet_weekly_digest",
-			args={"stats": stats, "unit": distance_unit(), "link": frappe.utils.get_url("/desk/fleettrack")},
+			args={"stats": stats, "unit": distance_unit(), "link": frappe.utils.get_url("/app/fleettrack")},
 		)
 	except Exception:
 		frappe.log_error(title="FleetTrack: weekly digest failed")
