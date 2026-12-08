@@ -75,12 +75,12 @@ def check_trip(trip, strict: bool = True) -> dict:
 					flt(trip.cargo_weight), flt(vehicle.payload_capacity)
 				)
 			)
-		for other in overlapping_trips(
-			"vehicle", trip.vehicle, trip.planned_start, trip.planned_end, trip.name
-		):
-			blocking.append(
-				_("Vehicle {0} is already booked on trip {1} at this time.").format(trip.vehicle, other)
+		blocking.extend(
+			_("Vehicle {0} is already booked on trip {1} at this time.").format(trip.vehicle, other)
+			for other in overlapping_trips(
+				"vehicle", trip.vehicle, trip.planned_start, trip.planned_end, trip.name
 			)
+		)
 
 		docs = missing_or_expired_documents(trip.vehicle, on_date)
 		if docs:
@@ -111,11 +111,11 @@ def check_trip(trip, strict: bool = True) -> dict:
 				driver.full_name, frappe.format(driver.license_expiry, "Date")
 			)
 			(soft if setting_int("block_trips_when_expired") else warnings).append(msg)
-		for other in overlapping_trips(
-			"driver", trip.driver, trip.planned_start, trip.planned_end, trip.name
-		):
-			blocking.append(
-				_("Driver {0} is already on trip {1} at this time.").format(driver.full_name, other)
+		blocking.extend(
+			_("Driver {0} is already on trip {1} at this time.").format(driver.full_name, other)
+			for other in overlapping_trips(
+				"driver", trip.driver, trip.planned_start, trip.planned_end, trip.name
 			)
+		)
 
 	return {"blocking": blocking, "warnings": warnings}

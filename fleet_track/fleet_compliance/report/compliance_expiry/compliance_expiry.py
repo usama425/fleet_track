@@ -128,23 +128,23 @@ def _missing_documents(today):
 	for v in frappe.get_all(
 		"Fleet Vehicle", filters={"status": ("!=", "Retired")}, fields=["name", "vehicle_name"]
 	):
-		for doc_type in mandatory:
-			if (v.name, doc_type) not in have:
-				rows.append(
-					frappe._dict(
-						status=_("Missing"),
-						days_left=None,
-						expiry_date=None,
-						category=_("Vehicle"),
-						document_type=_(doc_type),
-						document_number="",
-						subject_doctype="Fleet Vehicle",
-						subject=v.name,
-						subject_name=v.vehicle_name,
-						reference_doctype=None,
-						reference=None,
-					)
-				)
+		rows.extend(
+			frappe._dict(
+				status=_("Missing"),
+				days_left=None,
+				expiry_date=None,
+				category=_("Vehicle"),
+				document_type=_(doc_type),
+				document_number="",
+				subject_doctype="Fleet Vehicle",
+				subject=v.name,
+				subject_name=v.vehicle_name,
+				reference_doctype=None,
+				reference=None,
+			)
+			for doc_type in mandatory
+			if (v.name, doc_type) not in have
+		)
 	return rows
 
 
