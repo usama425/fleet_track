@@ -163,7 +163,9 @@ def get_chart(rows):
 
 
 def get_summary(rows):
-	count = lambda status: sum(1 for r in rows if r.status == status)  # noqa: E731
+	def count(status):
+		return sum(1 for r in rows if r.status == status)
+
 	return [
 		{"label": _("Expired"), "value": count("Expired"), "datatype": "Int", "indicator": "Red"},
 		{
