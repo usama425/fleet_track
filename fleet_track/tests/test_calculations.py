@@ -17,6 +17,7 @@ from fleet_track.utils.calculations import (
 	VALID,
 	efficiency_variance,
 	expiry_status,
+	fuel_efficiency,
 	full_tank_efficiency,
 	hours_between,
 	next_due,
@@ -139,3 +140,13 @@ class TestTripsTyresDrivers(UnitTestCase):
 		self.assertEqual(safety_score([], 0, 0), 100)
 		self.assertEqual(safety_score(["Major"], 1, 3), 100 - 20 - 2 - 3)
 		self.assertEqual(safety_score(["Critical"] * 4, 0, 0), 0)
+
+
+class TestFuelEfficiency(UnitTestCase):
+	def test_distance_per_unit(self):
+		self.assertEqual(fuel_efficiency(500, 40), 12.5)
+
+	def test_cannot_be_measured(self):
+		self.assertEqual(fuel_efficiency(500, 0), 0)
+		self.assertEqual(fuel_efficiency(0, 40), 0)
+		self.assertEqual(fuel_efficiency(None, None), 0)
