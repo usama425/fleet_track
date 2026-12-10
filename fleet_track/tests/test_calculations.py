@@ -3,7 +3,10 @@
 Run on a site with:  bench --site <site> run-tests --app fleet_track --module fleet_track.tests.test_calculations
 """
 
-from frappe.tests.utils import FrappeTestCase
+try:
+	from frappe.tests import UnitTestCase
+except ImportError:  # Frappe 14 and 15
+	from frappe.tests.utils import FrappeTestCase as UnitTestCase
 
 from fleet_track.utils.calculations import (
 	DUE_SOON,
@@ -26,7 +29,7 @@ from fleet_track.utils.calculations import (
 )
 
 
-class TestPreventiveMaintenance(FrappeTestCase):
+class TestPreventiveMaintenance(UnitTestCase):
 	def test_next_due_uses_last_service(self):
 		odo, date = next_due(5000, 180, 42000, "2026-01-10")
 		self.assertEqual(odo, 47000)
@@ -60,7 +63,7 @@ class TestPreventiveMaintenance(FrappeTestCase):
 		self.assertEqual(worst_status([]), OK)
 
 
-class TestFuel(FrappeTestCase):
+class TestFuel(UnitTestCase):
 	def test_full_to_full_includes_partial_top_ups(self):
 		fills = [
 			{"odometer": 1000, "quantity": 50, "full_tank": 1},
@@ -97,7 +100,7 @@ class TestFuel(FrappeTestCase):
 		self.assertEqual(efficiency_variance(10, 0), 0)
 
 
-class TestCompliance(FrappeTestCase):
+class TestCompliance(UnitTestCase):
 	def test_expiry_status(self):
 		self.assertEqual(expiry_status("2026-12-31", "2026-11-01", 30), (VALID, 60))
 		self.assertEqual(expiry_status("2026-11-20", "2026-11-01", 30), (EXPIRING, 19))
@@ -120,7 +123,7 @@ class TestCompliance(FrappeTestCase):
 		self.assertFalse(should_alert(expiry, "2027-01-03", 30, "2026-12-31"))
 
 
-class TestTripsTyresDrivers(FrappeTestCase):
+class TestTripsTyresDrivers(UnitTestCase):
 	def test_trip_distance_and_hours(self):
 		self.assertEqual(trip_distance(1000, 1250), 250)
 		self.assertEqual(trip_distance(0, 1250), 0)
