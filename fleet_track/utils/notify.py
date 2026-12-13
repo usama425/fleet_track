@@ -67,10 +67,11 @@ def send_email(recipients, subject, message, link=None, reference=(None, None), 
 			reference_doctype=reference[0],
 			reference_name=reference[1],
 		)
-		return True
 	except Exception:
 		frappe.log_error(title="FleetTrack: email failed")
 		return False
+	else:
+		return True
 
 
 def notify_driver(driver: str, subject: str, message: str, doctype=None, name=None):
